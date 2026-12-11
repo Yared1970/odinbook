@@ -131,4 +131,100 @@ describe "Personalized feed" do
     expect(response.body).not_to include("Reply to original")
   end
 end
+
+
+describe "Editing and deleting posts" do
+  let(:own_post) do
+    user.posts.create!(content: "Original content")
+  end
+
+  let(:other_user) do
+    User.create!(
+      username: "another_user",
+      email: "another@example.com",
+      password: "password123"
+    )
+  end
+
+  let(:other_post) do
+    other_user.posts.create!(content: "Someone else's post")
+  end
+
+  describe "GET /posts/:id/edit" do
+    it "allows the author to open the edit form" do
+      get edit_post_path(own_post)
+
+      expect(response).to have_http_status(:ok)
+      expect(response.body).to include("Edit Post")
+    end
+
+    it "prevents editing another user's post" do
+      get edit_post_path(other_post)
+
+      expect(response).to have_http_status(:not_found)
+    end
+  end
+
+  describe "PATCH /posts/:id" do
+    it "allows the author to update a post" do
+      patch post_path(own_post),
+            params: { post: { content: "Updated content" } }
+
+      expect(own_post.reload.content).to eq("Updated content")
+      expect(response).to redirect_to(post_path(own_post))
+    end
+
+    it "rejects an empty post" do
+      patch post_path(own_post),
+            params: { post: { content: "" } }
+
+      expect(response).to have_http_status(:unprocessable_content)
+      expect(own_post.reload.content).to eq("Original content")
+    end
+
+    it "prevents updating another user's post" do
+      patch post_path(other_post),
+            params: { post: { content: "Unauthorized change" } }
+
+      expect(response).to have_http_status(:not_found)
+      expect(other_post.reload.content).to eq("Someone else's post")
+    end
+  end
+
+  describe "DELETE /posts/:id" do
+    it "allows the author to delete a post" do
+      own_post
+
+      expect {
+        delete post_path(own_post)
+      }.to change(Post, :count).by(-1)
+
+      expect(response).to redirect_to(posts_path)
+    end
+
+    it "deletes associated replies and likes" do
+      reply = user.posts.create!(
+        content: "A reply",
+        parent: own_post
+      )
+      like = user.likes.create!(post: own_post)
+
+      delete post_path(own_post)
+
+      expect(Post.exists?(own_post.id)).to be(false)
+      expect(Post.exists?(reply.id)).to be(false)
+      expect(Like.exists?(like.id)).to be(false)
+    end
+
+    it "prevents deleting another user's post" do
+      other_post
+
+      expect {
+        delete post_path(other_post)
+      }.not_to change(Post, :count)
+
+      expect(response).to have_http_status(:not_found)
+    end
+  end
+end
 end

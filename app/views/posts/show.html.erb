@@ -8,19 +8,37 @@
 <p><%= @post.content %></p>
 
 
-<p>
-  Likes: <%= @post.likes.count %>
-</p>
 
-<% if @post.likes.exists?(user: current_user) %>
-  <%= button_to "Unlike",
-                post_like_path(@post),
-                method: :delete %>
-<% else %>
-  <%= button_to "Like",
-                post_like_path(@post),
-                method: :post %>
+<% if current_user == @post.user %>
+  <div class="post-actions">
+    <%= link_to "Edit Post",
+                edit_post_path(@post),
+                class: "action-button" %>
+
+    <%= button_to "Delete Post",
+                  post_path(@post),
+                  method: :delete,
+                  class: "action-button",
+                  data: {
+                    turbo_confirm: "Are you sure?"
+                  } %>
+  </div>
 <% end %>
+
+
+<div class="like-actions">
+  <% if @post.likes.exists?(user: current_user) %>
+    <%= button_to "Unlike",
+                  post_like_path(@post),
+                  method: :delete %>
+  <% else %>
+    <%= button_to "Like",
+                  post_like_path(@post),
+                  method: :post %>
+  <% end %>
+
+  <span>Likes: <%= @post.likes.count %></span>
+</div>
 
 
 <%= link_to "Back to feed", posts_path %>
@@ -30,7 +48,14 @@
 
 <% @post.replies.each do |reply| %>
   <p>
-    <strong><%= reply.user.username %></strong>
+    
+<div class="post-author">
+  <%= avatar_for(reply.user, size: 36) %>
+
+  <%= link_to reply.user.username,
+              user_path(reply.user) %>
+</div>
+
     <%= reply.content %>
   </p>
 <% end %>

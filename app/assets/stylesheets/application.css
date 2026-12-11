@@ -8,3 +8,254 @@
  *
  * Consider organizing styles into separate files for maintainability.
  */
+
+/* Edit and Delete controls */
+
+.post-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 15px 0;
+}
+
+.action-button {
+  display: inline-block;
+  padding: 6px 12px;
+  border: 1px solid #777;
+  border-radius: 4px;
+  background-color: #f5f5f5;
+  color: #222;
+  font: inherit;
+  font-size: 14px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+/* Like button and Likes counter */
+
+.like-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 15px 0;
+}
+
+
+/* Main application layout */
+
+.app-layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* Left navigation sidebar */
+
+.sidebar {
+  width: 230px;
+  min-width: 230px;
+  height: 100vh;
+  position: sticky;
+  top: 0;
+
+  display: flex;
+  flex-direction: column;
+
+  padding: 24px 20px;
+  box-sizing: border-box;
+
+  background-color: #f7f7f7;
+  border-right: 1px solid #dddddd;
+}
+
+.sidebar h2 {
+  margin-top: 0;
+  margin-bottom: 35px;
+}
+
+/* Vertical navigation links */
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sidebar-nav a {
+  display: block;
+  padding: 12px;
+  color: #222;
+  text-decoration: none;
+  border-radius: 6px;
+}
+
+.sidebar-nav a:hover {
+  background-color: #e5e5e5;
+}
+
+/* Sign Out button near the bottom */
+
+.sidebar-bottom {
+  margin-top: 12px;
+}
+}
+
+.sidebar-bottom button {
+  width: 100%;
+  padding: 10px;
+  cursor: pointer;
+}
+
+/* Page content on the right */
+
+.main-content {
+  flex: 1;
+  min-width: 0;
+  padding: 30px 40px;
+  box-sizing: border-box;
+}
+
+/* Responsive layout for smaller screens */
+
+@media (max-width: 700px) {
+  .app-layout {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    min-width: 0;
+    height: auto;
+    position: static;
+  }
+
+  .sidebar-nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .main-content {
+    padding: 20px;
+  }
+}
+
+
+.profile-avatar {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+}
+
+
+/* Odinbook forms */
+
+.form-container {
+  width: 100%;
+  max-width: 480px;
+  margin: 20px 0;
+  padding: 28px;
+  box-sizing: border-box;
+  background-color: #ffffff;
+  border: 1px solid #dddddd;
+  border-radius: 10px;
+}
+
+.form-container h1,
+.form-container h2 {
+  margin-top: 0;
+  margin-bottom: 24px;
+}
+
+.form-field {
+  margin-bottom: 18px;
+}
+
+.form-field label {
+  display: block;
+  margin-bottom: 7px;
+  font-weight: 600;
+  color: #333333;
+}
+
+.form-field input[type="text"],
+.form-field input[type="email"],
+.form-field input[type="password"],
+.form-field textarea {
+  display: block;
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid #bbbbbb;
+  border-radius: 6px;
+  box-sizing: border-box;
+  font: inherit;
+  background-color: #ffffff;
+}
+
+.form-field textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+.form-field input:focus,
+.form-field textarea:focus {
+  outline: 2px solid #555555;
+  outline-offset: 1px;
+}
+
+.form-field input[type="file"] {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.form-hint {
+  font-size: 13px;
+  color: #666666;
+  margin-top: 6px;
+}
+
+.form-submit {
+  width: 100%;
+  padding: 12px;
+  background-color: #222222;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.form-submit:hover {
+  background-color: #444444;
+}
+
+
+/* Profile pictures and author names */
+
+.user-avatar {
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.post-author {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.post-author a {
+  font-weight: 600;
+  color: #222;
+  text-decoration: none;
+}
+
+.post-author a:hover {
+  text-decoration: underline;
+}
+
+

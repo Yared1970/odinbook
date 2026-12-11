@@ -8,11 +8,11 @@ class ApplicationController < ActionController::Base
 
   def configure_permitted_parameters
     devise_parameter_sanitizer.permit(
-      :sign_up, keys: [ :username ]
+      :sign_up, keys: [ :username, :bio ]
     )
 
     devise_parameter_sanitizer.permit(
-      :account_update, keys: [ :username ]
+      :account_update, keys: [ :username, :bio, :avatar ]
     )
   end
 end

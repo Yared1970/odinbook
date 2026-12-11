@@ -1,0 +1,35 @@
+<h1>Find People</h1>
+
+<% if @users.any? %>
+  <% @users.each do |user| %>
+    
+      <div class="post-author">
+  <%= avatar_for(user, size: 48) %>
+
+  <%= link_to user.username, user_path(user) %>
+</div>
+
+      <p><%= user.bio %></p>
+
+      <p>
+        Followers: <%= user.followers.count %>
+      </p>
+
+      <% if current_user.following.exists?(user.id) %>
+        <%= button_to "Unfollow",
+                      user_follow_path(user),
+                      method: :delete %>
+      <% else %>
+        <%= button_to "Follow",
+                      user_follow_path(user),
+                      method: :post %>
+      <% end %>
+    </article>
+
+    <hr>
+  <% end %>
+<% else %>
+  <p>No other users found.</p>
+<% end %>
+
+<%= link_to "Back to Feed", posts_path %>

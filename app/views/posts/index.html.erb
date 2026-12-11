@@ -1,15 +1,20 @@
-
 <h1>Odinbook Feed</h1>
+
+<%= link_to "Discover People", users_path %>
 
 <%= link_to "Create New Post", new_post_path %>
 
 <% if @posts.any? %>
   <% @posts.each do |post| %>
     <article>
-      <p>
-        <%= link_to post.user.username,
-                    user_path(post.user) %>
-      </p>
+      
+<div class="post-author">
+  <%= avatar_for(post.user, size: 48) %>
+
+  <%= link_to post.user.username,
+              user_path(post.user) %>
+</div>
+
 
       <p><%= post.content %></p>
 

@@ -1,0 +1,21 @@
+
+<h1>Edit Post</h1>
+
+<%= form_with model: @post do |form| %>
+  <% if @post.errors.any? %>
+    <ul>
+      <% @post.errors.full_messages.each do |message| %>
+        <li><%= message %></li>
+      <% end %>
+    </ul>
+  <% end %>
+
+  <div>
+    <%= form.label :content %>
+    <%= form.text_area :content, rows: 5 %>
+  </div>
+
+  <%= form.submit "Update Post" %>
+<% end %>
+
+<%= link_to "Cancel", post_path(@post) %>

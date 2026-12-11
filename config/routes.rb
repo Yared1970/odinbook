@@ -7,7 +7,7 @@ Rails.application.routes.draw do
     resource :like, only: [ :create, :destroy ]
 end
 
-resources :users, only: [ :show ] do
+resources :users, only: [ :index, :show ] do
     resource :follow, only: [ :create, :destroy ]
   end
 
