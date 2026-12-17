@@ -227,4 +227,49 @@ describe "Editing and deleting posts" do
     end
   end
 end
+
+
+describe "Feed pagination" do
+  before do
+    7.times do |number|
+      user.posts.create!(
+        content: "Pagination post #{number + 1}"
+      )
+    end
+  end
+
+  it "displays only five posts on the first page" do
+    get posts_path
+
+    expect(response).to have_http_status(:ok)
+
+    posts = response.body.scan(/Pagination post \d+/)
+
+    expect(posts.length).to eq(5)
+    expect(posts).to include("Pagination post 7")
+    expect(posts).not_to include("Pagination post 1")
+    expect(response.body).to include("Next")
+  end
+
+  it "displays the remaining posts on page two" do
+    get posts_path(page: 2)
+
+    expect(response).to have_http_status(:ok)
+
+    posts = response.body.scan(/Pagination post \d+/)
+
+    expect(posts.length).to eq(2)
+    expect(posts).to include("Pagination post 1")
+    expect(posts).to include("Pagination post 2")
+    expect(posts).not_to include("Pagination post 7")
+    expect(response.body).to include("Previous")
+  end
+
+  it "uses the first page for invalid page numbers" do
+    get posts_path(page: -5)
+
+    expect(response).to have_http_status(:ok)
+    expect(response.body).to include("Page 1 of 2")
+  end
+end
 end

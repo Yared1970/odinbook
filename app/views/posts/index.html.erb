@@ -27,4 +27,23 @@
     Your feed is empty. Follow other users to see
     their posts here.
   </p>
+
 <% end %>
+
+
+<nav class="pagination" aria-label="Feed pages">
+  <% if @page > 1 %>
+    <%= link_to "← Previous",
+                posts_path(page: @page - 1) %>
+  <% end %>
+
+  <span>
+    Page <%= @page %> of <%= @total_pages %>
+  </span>
+
+  <% if @page < @total_pages %>
+    <%= link_to "Next →",
+                posts_path(page: @page + 1) %>
+  <% end %>
+</nav>
+

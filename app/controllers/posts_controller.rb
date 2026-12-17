@@ -3,12 +3,26 @@ class PostsController < ApplicationController
 def index
   following_ids = current_user.following.pluck(:id)
 
-  @posts = Post.where(
+  feed = Post.where(
     user_id: following_ids + [ current_user.id ]
   ).where(parent_id: nil)
-   .includes(:user)
-   .order(created_at: :desc)
+
+  @per_page = 5
+  @page = [ params[:page].to_i, 1 ].max
+
+  @total_posts = feed.count
+  @total_pages = [ (@total_posts.to_f / @per_page).ceil, 1 ].max
+
+  @page = [ @page, @total_pages ].min
+
+  offset = (@page - 1) * @per_page
+
+  @posts = feed.includes(:user)
+               .order(created_at: :desc, id: :desc)
+               .limit(@per_page)
+               .offset(offset)
 end
+
 
 
   def show
